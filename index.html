@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho - Aventura na Fazenda Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Agrinho -Sustentabilidade em Código</h1>
+            <p>Aprenda sobre agricultura sustentável enquanto se diverte!</p>
+        </div>
+
+        <ul class="nav-menu">
+            <li><button onclick="showPage('aventura')" class="nav-btn">Minha Aventura</button></li>
+            <li><button onclick="showPage('quiz')" class="nav-btn">Quiz Ambiental</button></li>
+            <li><button onclick="showPage('memoria')" class="nav-btn">Jogo da Memória</button></li>
+            <li><button onclick="showPage('dicas')" class="nav-btn">Dicas Agrinho</button></li>
+        </ul>
+
+        <div class="content">
+            <!-- Página da Aventura -->
+            <div id="aventura" class="page active">
+                <div class="score-board">
+                    <span>Pontos de Sustentabilidade:</span>
+                    <span id="sustainabilityScore" style="font-size: 1.5em; font-weight: bold;">0</span>
+                </div>
+                
+                <div class="game-area">
+                    <div class="character"></div>
+                    <h2>João, o Jovem Agricultor</h2>
+                    <div class="message-box" id="storyMessage">
+                        Acumule pontos e aprenda sobre o meio ambiente!'    '
+                    </div>
+                    
+                    <div id="choiceButtons">
+                        <button class="btn" onclick="makeChoice('compostagem')">Aprender sobre Compostagem</button>
+                        <button class="btn" onclick="makeChoice('agua')">Economizar Água</button>
+                        <button class="btn" onclick="makeChoice('arvores')">Plantar Árvores</button>
+                    </div>
+                    
+                    <div class="inventory">
+                        <strong>Seu Progresso:</strong>
+                        <div class="inventory-items" id="inventoryList">
+                            <div class="item">Aguardando ações...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página do Quiz -->
+            <div id="quiz" class="page">
+                <div class="score-board">
+                    <span>Acertos no Quiz:</span>
+                    <span id="quizScore" style="font-size: 1.5em; font-weight: bold;">0</span>
+                </div>
+                <div id="quizContainer"></div>
+            </div>
+
+            <!-- Página do Jogo da Memória -->
+            <div id="memoria" class="page">
+                <div class="score-board">
+                    <span>Pares Encontrados:</span>
+                    <span id="memoryScore">0</span>
+                    <span>/ 6</span>
+                </div>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <button class="btn" onclick="initMemoryGame()">Reiniciar Jogo</button>
+            </div>
+
+            <!-- Página de Dicas -->
+            <div id="dicas" class="page">
+                <h2>Dicas para uma Agricultura Sustentável</h2>
+                <div class="game-area">
+                    <div class="character"></div>
+                    <div id="tipContent">
+                        <p>Clique no botão para receber uma dica especial!</p>
+                        <button class="btn" onclick="showRandomTip()">Mostrar Dica</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #2c5f2d 0%, #97bc62 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* Menu de Navegação */
+.nav-menu {
+    display: flex;
+    background: #ffd93d;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.nav-menu li {
+    flex: 1;
+    text-align: center;
+}
+
+.nav-menu button {
+    width: 100%;
+    padding: 15px;
+    background: none;
+    border: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #2c5f2d;
+}
+
+.nav-menu button:hover {
+    background: #ffc107;
+    transform: translateY(-2px);
+}
+
+.nav-menu button.active {
+    background: #ffc107;
+    color: #1a3d1a;
+    border-bottom: 3px solid #2c5f2d;
+}
+
+/* Conteúdo Principal */
+.content {
+    padding: 40px;
+    min-height: 500px;
+}
+
+/* Páginas */
+.page {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards e Elementos */
+.game-area {
+    background: #f0f7e6;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.character {
+    font-size: 4em;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.btn {
+    background: #2c5f2d;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 10px;
+}
+
+.btn:hover {
+    background: #1a3d1a;
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    background: #ff6b35;
+}
+
+.btn-secondary:hover {
+    background: #e5551e;
+}
+
+.message-box {
+    background: white;
+    border-left: 4px solid #2c5f2d;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.inventory {
+    background: #fff3e0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.inventory-items {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.item {
+    background: #ffe0b2;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+/* Quiz */
+.quiz-question {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.option {
+    display: block;
+    margin: 10px;
+    padding: 12px;
+    background: #e8f5e9;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.option:hover {
+    background: #c8e6c9;
+    transform: translateX(5px);
+}
+
+/* Memória */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: #2c5f2d;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 2em;
+    transform: rotateY(0deg);
+}
+
+.memory-card.flipped {
+    background: #ffd93d;
+    transform: rotateY(180deg);
+}
+
+/* Score e Progresso */
+.score-board {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .nav-menu button {
+        font-size: 0.9em;
+        padding: 10px;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+    
+    .memory-grid {
+        gap: 10px;
+    }
+}
